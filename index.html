@@ -840,6 +840,104 @@ html[data-theme=dark] .lk-meta i{color:#e8b65a}
 .lk-all:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(201,151,63,.6),0 16px 30px -14px rgba(110,30,22,.6)}
 .lk-all:hover::after{transform:translateX(3px) rotate(45deg)}
 html[data-theme=dark] .lk-all{color:#ffd98a;background:linear-gradient(160deg,rgba(60,30,12,.7),rgba(28,14,6,.5));border-color:rgba(251,191,36,.3);box-shadow:inset 0 1px 0 rgba(251,191,36,.14),0 10px 24px -14px rgba(0,0,0,.9)}
+
+/* r14: लेखनम् full-page views inside index.html (#/lekhanam, #/lekhanam/moksha) */
+html.lv-open,html.lv-open body{overflow:hidden}
+#lkv{--lv-ink:#2b1404;--lv-soft:rgba(43,20,4,.74);--lv-maroon:#6b1418;--lv-maroon2:#8e2224;--lv-gold:#94631c;--lv-line:rgba(150,95,30,.25);--lv-card:rgba(255,255,255,.62);
+ position:fixed;inset:0;z-index:200;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;color:var(--lv-ink);font-family:var(--body);line-height:1.6;
+ background:radial-gradient(70% 40% at 50% 0,rgba(251,191,36,.16),transparent 70%),linear-gradient(180deg,#fffaf3 0%,#fdf0de 100%);display:flex;flex-direction:column}
+#lkv[hidden]{display:none}
+#lkv section{padding:0}
+html[data-theme=dark] #lkv{--lv-ink:#f7e9d2;--lv-soft:rgba(247,233,210,.74);--lv-maroon:#ffd98a;--lv-maroon2:#fbbf24;--lv-gold:#e8b65a;--lv-line:rgba(251,191,36,.2);--lv-card:rgba(60,30,12,.45);
+ background:radial-gradient(70% 40% at 50% 0,rgba(251,191,36,.08),transparent 70%),linear-gradient(180deg,#120803 0%,#1a0c05 100%)}
+#lkv .lv-progress{position:sticky;top:0;height:3px;margin-bottom:-3px;z-index:3;pointer-events:none;flex:none}
+#lkv .lv-progress i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#e3b25c,#8e2224)}
+#lkv .lv-bar{position:sticky;top:0;z-index:2;flex:none;display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.7rem max(1rem,calc((100% - 60rem)/2));
+ background:rgba(255,250,242,.82);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border-bottom:1px solid var(--lv-line)}
+html[data-theme=dark] #lkv .lv-bar{background:rgba(18,8,3,.84)}
+#lkv .lv-back{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;color:var(--lv-maroon);padding:.45rem .9rem .45rem .6rem;border-radius:999px;border:1px solid var(--lv-line);background:var(--lv-card);white-space:nowrap;transition:transform .2s}
+#lkv .lv-back:hover{transform:translateX(-2px)}
+#lkv .lv-back svg,#lkv .lv-pill svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#lkv .lv-brand{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--display);font-size:1.1rem;min-width:0}
+#lkv .lv-brand img{width:2.1rem;height:2.1rem;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--lv-line)}
+#lkv .lv-acts{display:flex;align-items:center;gap:.4rem}
+#lkv .lv-ib{display:grid;place-items:center;width:2.4rem;height:2.4rem;padding:0;border-radius:50%;border:1px solid var(--lv-line);background:var(--lv-card);color:var(--lv-maroon);cursor:pointer}
+#lkv .lv-ib svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#lkv .lv-sun{display:none}html[data-theme=dark] #lkv .lv-sun{display:block}html[data-theme=dark] #lkv .lv-moon{display:none}
+#lkv .lv-lang{font:600 .9rem var(--body);color:#2b1404;border:0;border-radius:999px;padding:.55rem 1.05rem;cursor:pointer;background:linear-gradient(180deg,#fdc648,#f59418);box-shadow:0 10px 20px -12px rgba(234,88,12,.8)}
+#lkv .lv-page{flex:1 0 auto;width:min(1180px,100% - 2.5rem);margin:0 auto;padding:3.4rem 0 4.5rem}
+#lkv .lv-page[hidden]{display:none}
+#lkv .lv-art{width:min(44rem,100% - 2.5rem)}
+#lkv [id]{scroll-margin-top:5rem}
+#lkv .lv-hero{text-align:center;margin-bottom:2.6rem}
+#lkv .lv-orn{display:block;width:10.5rem;height:auto;margin:0 auto 1rem;color:#c9973f}
+html[data-theme=dark] #lkv .lv-orn{color:#fbbf24}
+#lkv .lv-kick{font-weight:600;font-size:.95rem;color:var(--lv-gold)}
+html[lang=en] #lkv .lv-kick{text-transform:uppercase;letter-spacing:.08em;font-size:.82rem}
+#lkv h1{font-family:var(--display);font-weight:400;color:var(--lv-maroon);font-size:clamp(1.9rem,6.5vw,3rem);line-height:1.25;margin:.5rem 0 .3rem;text-wrap:balance;overflow-wrap:anywhere}
+#lkv h1.lv-list-h1{font-size:clamp(2.4rem,8vw,3.6rem)}
+#lkv .lv-sub{font-family:var(--display);font-style:italic;font-size:clamp(1.05rem,3vw,1.3rem);color:var(--lv-soft)}
+#lkv .lv-rule{width:min(12rem,70%);height:3px;margin:1.2rem auto;background:linear-gradient(90deg,var(--lv-maroon2),var(--lv-maroon2)) center/38% 3px no-repeat,linear-gradient(90deg,transparent,var(--lv-line) 25%,var(--lv-line) 75%,transparent) center/100% 1px no-repeat}
+#lkv .lv-intro{max-width:40rem;margin:0 auto;font-size:1.12rem;color:var(--lv-soft);text-wrap:pretty}
+#lkv .lv-chips{display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem .6rem;margin-top:.9rem}
+#lkv .lv-chip{display:inline-flex;align-items:center;gap:.45rem;font-size:.88rem;padding:.28rem .85rem;border-radius:999px;border:1px solid var(--lv-line);background:var(--lv-card);color:var(--lv-soft)}
+#lkv .lv-by{font-size:1.05rem;color:var(--lv-soft)}#lkv .lv-by b{color:var(--lv-ink);font-weight:600}
+#lkv .lv-note{display:none;margin:1.1rem auto 0;max-width:34rem;font-size:.95rem;color:var(--lv-soft);font-style:italic}
+html[lang=en] #lkv .lv-note{display:block}
+#lkv .lv-soon{text-align:center;margin-top:2.2rem;font-family:var(--display);font-style:italic;color:var(--lv-soft)}
+#lkv .lv-soon::before{content:"❖";display:block;color:#c9973f;font-style:normal;font-size:.8rem;margin-bottom:.4rem}
+#lkv .lv-box{position:relative;border-radius:1.4rem;padding:1.5rem 1.6rem;margin-bottom:1.6rem;background:var(--lv-card);border:1px solid var(--lv-line);
+ -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 24px 50px -36px rgba(110,30,22,.6)}
+html[data-theme=dark] #lkv .lv-box{box-shadow:inset 0 1px 0 rgba(251,191,36,.1),0 24px 50px -30px rgba(0,0,0,.9)}
+#lkv .lv-box.lv-abstract{background:linear-gradient(180deg,rgba(142,34,36,.07),transparent 45%),var(--lv-card)}
+#lkv h2{font-family:var(--display);font-weight:400;color:var(--lv-maroon)}
+#lkv .lv-box h2{display:block;font-size:1.25rem;margin-bottom:.6rem}
+#lkv .lv-box h2 small{font-family:var(--body);font-size:.8rem;color:var(--lv-soft)}
+#lkv .lv-gl{display:none;font-family:var(--body);font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--lv-gold);line-height:1.4}
+html[lang=en] #lkv .lv-gl{display:block}
+#lkv .lv-txt,#lkv .lv-art section p{font-family:var(--display);font-size:1.18rem;line-height:2.05;color:var(--lv-ink)}
+#lkv .lv-tags{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none}
+#lkv .lv-tags li{font-family:var(--display);font-size:1rem;padding:.25rem .85rem;border-radius:999px;color:var(--lv-maroon);border:1px solid var(--lv-line);background:rgba(255,255,255,.35)}
+html[data-theme=dark] #lkv .lv-tags li{background:rgba(251,191,36,.06)}
+#lkv .lv-toc ol{list-style:none;display:grid;gap:.1rem}
+#lkv .lv-toc a{display:flex;gap:.7rem;align-items:baseline;font-family:var(--display);font-size:1.08rem;padding:.3rem .2rem;border-radius:.5rem;color:var(--lv-ink)}
+#lkv .lv-toc a:hover{color:var(--lv-maroon2)}
+#lkv .lv-toc a span{color:var(--lv-gold);min-width:1.2rem}
+#lkv .lv-art>section{margin-top:2.6rem}
+#lkv .lv-art>section>h2{display:flex;align-items:center;gap:.8rem;font-size:clamp(1.35rem,4vw,1.65rem);line-height:1.35;margin-bottom:1rem}
+#lkv .lv-art>section.lv-box{margin-top:1.6rem}
+#lkv .lv-art>section.lv-box>h2{display:block;font-size:1.25rem;margin-bottom:.6rem}
+#lkv .lv-n{display:grid;place-items:center;flex:none;width:2.3rem;height:2.3rem;border-radius:50%;font-size:1.1rem;color:#fff3dc;background:radial-gradient(circle at 35% 30%,#a03033,#6a1316 70%);border:1px solid #e3b25c;box-shadow:0 0 0 3px rgba(227,178,92,.16)}
+#lkv .lv-h{display:flex;flex-direction:column;min-width:0}
+#lkv .lv-art section p+p{margin-top:1rem}
+#lkv .lv-art section p.lv-lead{font-size:1.28rem}
+#lkv sup a{font-family:var(--body);font-size:.72em;font-weight:700;color:var(--lv-maroon2);padding:0 .1rem}
+#lkv .lv-iti{text-align:center;font-family:var(--display);font-size:1.4rem;color:var(--lv-gold);margin:3rem 0 2rem;letter-spacing:.1em}
+#lkv .lv-notes ol,#lkv .lv-refs ul{list-style:none;display:grid;gap:.6rem}
+#lkv .lv-notes li,#lkv .lv-refs li{display:grid;grid-template-columns:1.8rem minmax(0,1fr);font-family:var(--display);font-size:1.02rem;line-height:1.85;color:var(--lv-ink);border-radius:.6rem;transition:background .4s}
+#lkv .lv-notes li>span:first-child{color:var(--lv-maroon2);font-weight:600}
+#lkv .lv-refs li>span:first-child::before{content:"❖";color:var(--lv-gold);font-size:.75rem}
+#lkv .lv-notes li.lv-hit{background:rgba(227,178,92,.22)}
+#lkv .lv-fb{color:var(--lv-gold);margin-left:.35rem}
+#lkv .lv-end{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;margin-top:2.4rem}
+#lkv .lv-pill{display:inline-flex;align-items:center;gap:.6rem;font-weight:600;padding:.78rem 1.5rem;border-radius:999px;color:#fff6ea;
+ background:radial-gradient(90% 120% at 30% 0,rgba(255,255,255,.18),transparent 55%),linear-gradient(180deg,#8e2224 0%,#6a1316 55%,#4e0c0f 100%);border:1px solid #e3b25c;
+ box-shadow:inset 0 1px 0 rgba(255,226,170,.45),0 0 0 3px rgba(227,178,92,.14),0 14px 26px -12px rgba(110,18,22,.8);transition:transform .25s,filter .25s}
+#lkv .lv-pill:hover{transform:translateY(-2px);filter:brightness(1.08)}
+#lkv .lv-pill.lv-ghost{color:var(--lv-maroon);background:var(--lv-card);border-color:var(--lv-line);box-shadow:none}
+#lkv .lv-foot{flex:none;text-align:center;font-size:.9rem;color:var(--lv-soft);padding:1.6rem 1rem 2.2rem;border-top:1px solid var(--lv-line)}
+#lkv .lk-list{max-width:56rem;margin-inline:auto}
+@media(max-width:560px){
+ #lkv .lv-brand span{display:none}
+ #lkv .lv-page{width:min(1180px,100% - 2rem);padding-top:2.2rem}
+ #lkv .lv-art{width:min(44rem,100% - 2rem)}
+ #lkv .lv-box{padding:1.2rem 1.15rem}
+ #lkv .lv-txt,#lkv .lv-art section p{font-size:1.1rem;line-height:2}
+ #lkv .lv-art section p.lv-lead{font-size:1.15rem}
+ #lkv .lv-back{padding:.4rem .75rem .4rem .5rem;font-size:.92rem}
+ #lkv .lv-lang{padding:.5rem .8rem;font-size:.82rem}
+}
+@media(max-width:350px){#lkv .lv-brand{display:none}}
 </style>
 </head>
 <body>
@@ -855,7 +953,7 @@ html[data-theme=dark] .lk-all{color:#ffd98a;background:linear-gradient(160deg,rg
       <a href="#shastram" data-translation-key="nav-shastram">शास्त्रग्रन्थाः</a>
       <a href="#courses" data-translation-key="nav-courses">सद्भाषितम्</a>
       <a href="#publications" data-translation-key="nav-publications">वाङ्मयभारती</a>
-      <a href="#lekhanam" data-translation-key="nav-lekhanam">लेखनम्</a>
+      <a href="#/lekhanam" data-translation-key="nav-lekhanam">लेखनम्</a>
       <a href="#connect-us" data-translation-key="nav-connect">सम्पर्कः</a>
       <a href="#parvani" data-translation-key="nav-parva">पर्वाणि</a>
       <a href="#social-media" data-translation-key="nav-social">माध्यमः</a>
@@ -877,7 +975,7 @@ html[data-theme=dark] .lk-all{color:#ffd98a;background:linear-gradient(160deg,rg
       <a href="#shastram" data-translation-key="nav-shastram">शास्त्रग्रन्थाः</a>
       <a href="#courses" data-translation-key="nav-courses">सद्भाषितम्</a>
       <a href="#publications" data-translation-key="nav-publications">वाङ्मयभारती</a>
-      <a href="#lekhanam" data-translation-key="nav-lekhanam">लेखनम्</a>
+      <a href="#/lekhanam" data-translation-key="nav-lekhanam">लेखनम्</a>
       <a href="#connect-us" data-translation-key="nav-connect">सम्पर्कः</a>
       <a href="#parvani" data-translation-key="nav-parva">पर्वाणि</a>
       <a href="#social-media" data-translation-key="nav-social">माध्यमः</a>
@@ -922,6 +1020,7 @@ html[data-theme=dark] .lk-all{color:#ffd98a;background:linear-gradient(160deg,rg
     <a class="lt-pill" href="#online-courses"><span class="lt-ico" aria-hidden="true"><i class="fa-solid fa-feather-pointed"></i></span><span data-translation-key="oc-0-title">छन्दः</span><i class="fa-solid fa-chevron-right lt-arr" aria-hidden="true"></i></a>
     <a class="lt-pill" href="#parvani"><span class="lt-ico" aria-hidden="true"><i class="fa-solid fa-om"></i></span><span data-translation-key="parva-1-title">नवरात्रम्</span><i class="fa-solid fa-chevron-right lt-arr" aria-hidden="true"></i></a>
     <a class="lt-pill" href="#publications"><span class="lt-ico" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span><span data-translation-key="publications-title">वाङ्मयभारती</span><i class="fa-solid fa-chevron-right lt-arr" aria-hidden="true"></i></a>
+    <a class="lt-pill" href="#/lekhanam"><span class="lt-ico" aria-hidden="true"><i class="fa-solid fa-feather-pointed"></i></span><span data-translation-key="nav-lekhanam">लेखनम्</span><i class="fa-solid fa-chevron-right lt-arr" aria-hidden="true"></i></a>
   </div>
 </div>
 
@@ -1114,12 +1213,12 @@ html[data-theme=dark] .lk-all{color:#ffd98a;background:linear-gradient(160deg,rg
           <ul class="lk-tags" data-translation-key="lk-1-tags"><li>मोक्षः</li><li>ब्रह्मात्मैक्यम्</li><li>अविद्या</li><li>तत्त्वज्ञानम्</li><li>जीवन्मुक्तिः</li></ul>
           <div class="lk-foot">
             <p class="lk-meta"><span><i class="fa-regular fa-clock" aria-hidden="true"></i><span data-translation-key="lk-1-time">पठनकालः — ५ निमेषाः</span></span><span><i class="fa-solid fa-list-ol" aria-hidden="true"></i><span data-translation-key="lk-1-parts">७ विभागाः · ८ पादटिप्पण्यः</span></span></p>
-            <a class="lk-read" id="lk-1-link" href="lekhanam-moksha.html"><span data-translation-key="lk-read-btn">पठ्यताम्</span></a>
+            <a class="lk-read" id="lk-1-link" href="#/lekhanam/moksha"><span data-translation-key="lk-read-btn">पठ्यताम्</span></a>
           </div>
         </div>
       </article>
     </div>
-    <p class="lk-all-wrap"><a class="lk-all" id="lk-all" href="lekhanam.html"><span data-translation-key="lk-all-btn">सर्वे लेखाः</span></a></p>
+    <p class="lk-all-wrap"><a class="lk-all" id="lk-all" href="#/lekhanam"><span data-translation-key="lk-all-btn">सर्वे लेखाः</span></a></p>
   </div>
 </section>
 
@@ -1216,7 +1315,7 @@ html[data-theme=dark] .lk-all{color:#ffd98a;background:linear-gradient(160deg,rg
           <li><a href="#shastram" data-translation-key="nav-shastram">शास्त्रग्रन्थाः</a></li>
           <li><a href="#courses" data-translation-key="nav-courses">सद्भाषितम्</a></li>
           <li><a href="#publications" data-translation-key="nav-publications">वाङ्मयभारती</a></li>
-          <li><a href="#lekhanam" data-translation-key="nav-lekhanam">लेखनम्</a></li>
+          <li><a href="#/lekhanam" data-translation-key="nav-lekhanam">लेखनम्</a></li>
         </ul>
       </nav>
       <div>
@@ -1883,6 +1982,21 @@ const translations = {
                 }
             };
 Object.assign(translations.en,{
+  'lkv-home':'Home','lkv-eyebrow':'Team Trayee · Sanskrit articles','lkv-count':'1 article','lkv-soon':'More articles are coming soon.',
+  'lka-kick':'Articles · Article 1','lka-by':'Author','lka-author':'Bhojaraja T','lka-langtag':'Written in Sanskrit',
+  'lka-note':'This article is written in Sanskrit. A short English guide is shown above each heading.','lka-more':'More articles',
+  'lka-g-abs':'Abstract',
+  'lka-g-kw':'Keywords',
+  'lka-g-toc':'Contents',
+  'lka-g1':'1 · Introduction',
+  'lka-g2':'2 · Oneness of the self and Brahman',
+  'lka-g3':'3 · Ignorance and the bondage of saṃsāra',
+  'lka-g4':'4 · The nature of mokṣa',
+  'lka-g5':'5 · Knowledge as the means to mokṣa',
+  'lka-g6':'6 · Liberation while living',
+  'lka-g7':'7 · Conclusion',
+  'lka-g-fn':'Footnotes',
+  'lka-g-ref':'Primary texts',
   'nav-lekhanam':'Articles','lekhanam-title':'Articles',
   'lekhanam-intro':'Scholarly articles written in Sanskrit by our Bharati friends.',
   'lk-1-cat':'Advaita Vedānta','lk-lang':'In Sanskrit',
@@ -1900,6 +2014,21 @@ Object.assign(translations.en,{
   'oc-badge-live':'Available now','oc-badge-soon':'Coming soon','foot-sections':'Sections'
 });
 Object.assign(translations.sa,{
+  'lkv-home':'मुख्यपृष्ठम्','lkv-eyebrow':'Team त्रयी · संस्कृतलेखाः','lkv-count':'१ लेखः','lkv-soon':'अन्ये लेखाः शीघ्रम् आगमिष्यन्ति।',
+  'lka-kick':'लेखनम् · लेखः १','lka-by':'लेखकः','lka-author':'भोजराजः टी','lka-langtag':'भाषा — संस्कृतम्',
+  'lka-note':'','lka-more':'अन्ये लेखाः',
+  'lka-g-abs':'',
+  'lka-g-kw':'',
+  'lka-g-toc':'',
+  'lka-g1':'',
+  'lka-g2':'',
+  'lka-g3':'',
+  'lka-g4':'',
+  'lka-g5':'',
+  'lka-g6':'',
+  'lka-g7':'',
+  'lka-g-fn':'',
+  'lka-g-ref':'',
   'nav-lekhanam':'लेखनम्','lekhanam-title':'लेखनम्',
   'lekhanam-intro':'अत्र अस्माकं भारतीबन्धूनां संस्कृतेन विरचिताः शास्त्रीयाः लेखाः प्रकाश्यन्ते।',
   'lk-1-cat':'अद्वैतवेदान्तः','lk-lang':'संस्कृतम्',
@@ -1927,7 +2056,6 @@ Object.assign(translations.sa,{
       if(v!==undefined) el.innerHTML=v;
     });
     $('#lang-btn').textContent=l==='en'?'संस्कृतम्':'English';
-    const lk=$('#lk-1-link'); if(lk) lk.setAttribute('href','lekhanam-moksha.html'+(l==='en'?'?lang=en':'')); const la=$('#lk-all'); if(la) la.setAttribute('href','lekhanam.html'+(l==='en'?'?lang=en':''));
     $('#search-input').placeholder=translations[l]['search-placeholder'];
     $('#search-btn').setAttribute('aria-label',translations[l]['search-label']);
   }
@@ -2349,6 +2477,205 @@ Object.assign(translations.sa,{
   dn.addEventListener('click',()=>scrollTo({top:document.documentElement.scrollHeight,behavior:smooth()}));
   const lbl=()=>{const en=document.documentElement.lang==='en';up.setAttribute('aria-label',en?'Scroll to top':'उपरि गच्छतु');dn.setAttribute('aria-label',en?'Scroll to bottom':'अधः गच्छतु');up.title=up.getAttribute('aria-label');dn.title=dn.getAttribute('aria-label');};
   new MutationObserver(lbl).observe(document.documentElement,{attributes:true,attributeFilter:['lang']}); lbl();
+})();
+</script>
+<div id="lkv" hidden aria-label="लेखनम्">
+  <div class="lv-progress" aria-hidden="true"><i></i></div>
+  <div class="lv-bar">
+    <a class="lv-back" id="lv-back" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="lv-back-lbl" data-translation-key="lkv-home">मुख्यपृष्ठम्</span></a>
+    <span class="lv-brand"><img src="https://cdn.jsdelivr.net/gh/teamtrayee/team-trayee-assets@main/tt.png" alt=""><span>Team Trayee</span></span>
+    <div class="lv-acts">
+      <button class="lv-ib" id="lv-theme" type="button" aria-label="Dark mode" title="Dark mode"><svg class="lv-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="lv-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="lv-lang" id="lv-lang" type="button">English</button>
+    </div>
+  </div>
+  <section class="lv-page" id="lv-list">
+    <div class="lv-hero">
+      <svg class="lv-orn" viewBox="0 0 160 30" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"><path d="M8 21H58M102 21H152" stroke-width="1" opacity=".6"/><path d="M80 3C86.5 9 86.5 18 80 25C73.5 18 73.5 9 80 3Z"/><path d="M80 25C72 23 66.5 15.5 67.5 8.5C74.5 10.5 79.5 17 80 25Z"/><path d="M80 25C88 23 93.5 15.5 92.5 8.5C85.5 10.5 80.5 17 80 25Z"/><path d="M80 25C70.5 26.5 61 22 57.5 16C66.5 14.5 75.5 18.5 80 25Z"/><path d="M80 25C89.5 26.5 99 22 102.5 16C93.5 14.5 84.5 18.5 80 25Z"/><path d="M65 27.5Q80 30.5 95 27.5"/></g></svg>
+      <p class="lv-kick" data-translation-key="lkv-eyebrow">Team त्रयी · संस्कृतलेखाः</p>
+      <h1 class="lv-list-h1" data-translation-key="lekhanam-title">लेखनम्</h1>
+      <div class="lv-rule" aria-hidden="true"></div>
+      <p class="lv-intro" data-translation-key="lekhanam-intro">अत्र अस्माकं भारतीबन्धूनां संस्कृतेन विरचिताः शास्त्रीयाः लेखाः प्रकाश्यन्ते।</p>
+      <p class="lv-chips"><span class="lv-chip"><i class="fa-solid fa-feather-pointed" aria-hidden="true"></i><span data-translation-key="lkv-count">१ लेखः</span></span></p>
+    </div>
+    <div class="lk-list">
+      <article class="card lk-leaf">
+        <div class="lk-side" aria-hidden="true"><span class="lk-hole"></span><span class="lk-num">१</span></div>
+        <div class="lk-body">
+          <p class="lk-kick"><span data-translation-key="lk-1-cat">अद्वैतवेदान्तः</span><i aria-hidden="true"></i><span data-translation-key="lk-lang">संस्कृतम्</span></p>
+          <h3 data-translation-key="lk-1-title">अद्वैतवेदान्ते मोक्षस्वरूपम्</h3>
+          <p class="lk-sub" data-translation-key="lk-1-sub">Mokṣa in Advaita Vedānta</p>
+          <p class="lk-by" data-translation-key="lk-1-author">लेखकः — भोजराजः टी</p>
+          <p class="lk-ex" data-translation-key="lk-1-excerpt">अद्वैतवेदान्ते मोक्षः परमपुरुषार्थत्वेन स्वीक्रियते। जीवब्रह्मणोरैक्यज्ञानद्वारा अविद्यानिवृत्तिः एव मोक्षः इति अस्य दर्शनस्य मुख्यः सिद्धान्तः। जीवः परमार्थतः ब्रह्मस्वरूपः एव, किन्तु अविद्यया स्वस्य वास्तविकं स्वरूपम् अजानन् संसारबन्धनम् अनुभवति।</p>
+          <ul class="lk-tags" data-translation-key="lk-1-tags"><li>मोक्षः</li><li>ब्रह्मात्मैक्यम्</li><li>अविद्या</li><li>तत्त्वज्ञानम्</li><li>जीवन्मुक्तिः</li></ul>
+          <div class="lk-foot">
+            <p class="lk-meta"><span><i class="fa-regular fa-clock" aria-hidden="true"></i><span data-translation-key="lk-1-time">पठनकालः — ५ निमेषाः</span></span><span><i class="fa-solid fa-list-ol" aria-hidden="true"></i><span data-translation-key="lk-1-parts">७ विभागाः · ८ पादटिप्पण्यः</span></span></p>
+            <a class="lk-read" href="#/lekhanam/moksha"><span data-translation-key="lk-read-btn">पठ्यताम्</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="lv-soon" data-translation-key="lkv-soon">अन्ये लेखाः शीघ्रम् आगमिष्यन्ति।</p>
+  </section>
+  <article class="lv-page lv-art" id="lv-art">
+    <div class="lv-hero">
+      <svg class="lv-orn" viewBox="0 0 160 30" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"><path d="M8 21H58M102 21H152" stroke-width="1" opacity=".6"/><path d="M80 3C86.5 9 86.5 18 80 25C73.5 18 73.5 9 80 3Z"/><path d="M80 25C72 23 66.5 15.5 67.5 8.5C74.5 10.5 79.5 17 80 25Z"/><path d="M80 25C88 23 93.5 15.5 92.5 8.5C85.5 10.5 80.5 17 80 25Z"/><path d="M80 25C70.5 26.5 61 22 57.5 16C66.5 14.5 75.5 18.5 80 25Z"/><path d="M80 25C89.5 26.5 99 22 102.5 16C93.5 14.5 84.5 18.5 80 25Z"/><path d="M65 27.5Q80 30.5 95 27.5"/></g></svg>
+      <p class="lv-kick" data-translation-key="lka-kick">लेखनम् · लेखः १</p>
+      <h1 data-translation-key="lk-1-title">अद्वैतवेदान्ते मोक्षस्वरूपम्</h1>
+      <p class="lv-sub" data-translation-key="lk-1-sub">Mokṣa in Advaita Vedānta</p>
+      <div class="lv-rule" aria-hidden="true"></div>
+      <p class="lv-by"><span data-translation-key="lka-by">लेखकः</span> — <b data-translation-key="lka-author">भोजराजः टी</b></p>
+      <p class="lv-chips"><span class="lv-chip" data-translation-key="lk-1-time">पठनकालः — ५ निमेषाः</span><span class="lv-chip" data-translation-key="lka-langtag">भाषा — संस्कृतम्</span></p>
+      <p class="lv-note" data-translation-key="lka-note"></p>
+    </div>
+
+
+  <aside class="lv-box lv-abstract">
+    <h2><span class="lv-gl" data-translation-key="lka-g-abs"></span>सारांशः</h2>
+    <p class="lv-txt">अद्वैतवेदान्ते मोक्षः परमपुरुषार्थत्वेन स्वीक्रियते। जीवब्रह्मणोरैक्यज्ञानद्वारा अविद्यानिवृत्तिः एव मोक्षः इति अस्य दर्शनस्य मुख्यः सिद्धान्तः। जीवः परमार्थतः ब्रह्मस्वरूपः एव, किन्तु अविद्यया स्वस्य वास्तविकं स्वरूपम् अजानन् संसारबन्धनम् अनुभवति। तत्त्वज्ञानस्य उत्पत्तौ अविद्या निवर्तते तथा जीवस्य नित्यसिद्धं ब्रह्मस्वरूपं प्रकाशते। अस्मिन् लेखे मोक्षस्य स्वरूपम्, अविद्यायाः भूमिका, महावाक्यानां तात्पर्यम्, ज्ञानस्य मोक्षसाधनत्वं, जीवन्मुक्तिश्च संक्षेपेण विविच्यन्ते।</p>
+  </aside>
+
+  <div class="lv-box">
+    <h2><span class="lv-gl" data-translation-key="lka-g-kw"></span>मुख्यशब्दाः</h2>
+    <ul class="lv-tags"><li>मोक्षः</li><li>अद्वैतवेदान्तः</li><li>ब्रह्मात्मैक्यम्</li><li>अविद्या</li><li>तत्त्वज्ञानम्</li><li>संसारनिवृत्तिः</li><li>जीवन्मुक्तिः</li><li>ब्रह्मस्वरूपम्</li></ul>
+  </div>
+
+  <nav class="lv-box lv-toc" aria-label="Contents">
+    <h2><span class="lv-gl" data-translation-key="lka-g-toc"></span>विषयसूची</h2>
+    <ol>
+      <li><a href="#lka-s1" data-jump><span>१</span>प्रस्तावना</a></li>
+      <li><a href="#lka-s2" data-jump><span>२</span>जीवब्रह्मणोरैक्यम्</a></li>
+      <li><a href="#lka-s3" data-jump><span>३</span>अविद्या तथा संसारबन्धः</a></li>
+      <li><a href="#lka-s4" data-jump><span>४</span>मोक्षस्य स्वरूपम्</a></li>
+      <li><a href="#lka-s5" data-jump><span>५</span>ज्ञानस्य मोक्षसाधनत्वम्</a></li>
+      <li><a href="#lka-s6" data-jump><span>६</span>जीवन्मुक्तिः</a></li>
+      <li><a href="#lka-s7" data-jump><span>७</span>उपसंहारः</a></li>
+    </ol>
+  </nav>
+
+  <section id="lka-s1">
+    <h2><span class="lv-n">१</span><span class="lv-h"><span class="lv-gl" data-translation-key="lka-g1"></span>प्रस्तावना</span></h2>
+    <p class="lv-lead">वेदान्तशास्त्रे मोक्षः परमपुरुषार्थत्वेन स्वीक्रियते। मनुष्यस्य जीवनस्य परमं प्रयोजनं संसारबन्धनात् विमुक्तिः तथा स्वस्य वास्तविकस्वरूपस्य अवगमनम् इति वेदान्तस्य प्रतिपादनम्। अद्वैतवेदान्ते जीवब्रह्मणोरैक्यमेव परमार्थसत्यम्। जीवः परमार्थतः ब्रह्मस्वरूपः एव, किन्तु अविद्यया स्वस्य वास्तविकं स्वरूपम् अजानन् संसारबन्धनम् अनुभवति। अतः अद्वैतमते मोक्षः नाम नूतनस्य कस्यचित् पदार्थस्य प्राप्तिः, अपि तु स्वस्य नित्यसिद्धब्रह्मस्वरूपस्य साक्षात्कारः।</p>
+  </section>
+
+  <section id="lka-s2">
+    <h2><span class="lv-n">२</span><span class="lv-h"><span class="lv-gl" data-translation-key="lka-g2"></span>जीवब्रह्मणोरैक्यम्</span></h2>
+    <p>अद्वैतवेदान्तस्य मुख्यः सिद्धान्तः जीवब्रह्मणोरभेदः। उपनिषत्सु प्रतिपादितानि महावाक्यानि अस्य सिद्धान्तस्य प्रमुखाणि प्रमाणानि भवन्ति। ‘तत्त्वमसि’, ‘अहं ब्रह्मास्मि’, ‘अयमात्मा ब्रह्म’, ‘प्रज्ञानं ब्रह्म’ इत्यादीनि वाक्यानि जीवस्य ब्रह्मस्वरूपत्वं प्रतिपादयन्ति।<sup><a id="lka-r1" href="#lka-fn1" data-jump>१</a></sup></p>
+    <p>छान्दोग्योपनिषदि उद्दालकः श्वेतकेतुं प्रति ‘तत्त्वमसि’ इति उपदिशति।<sup><a id="lka-r2" href="#lka-fn2" data-jump>२</a></sup> बृहदारण्यकोपनिषदि ‘अहं ब्रह्मास्मि’ इति प्रतिपाद्यते।<sup><a id="lka-r3" href="#lka-fn3" data-jump>३</a></sup> एतेषां वाक्यानां तात्पर्यं जीवस्य वास्तविकं स्वरूपं ब्रह्मैव इति। अतः अद्वैतमते जीवः ब्रह्मणः भिन्नः न, अपि तु ब्रह्मस्वरूपः एव।</p>
+  </section>
+
+  <section id="lka-s3">
+    <h2><span class="lv-n">३</span><span class="lv-h"><span class="lv-gl" data-translation-key="lka-g3"></span>अविद्या तथा संसारबन्धः</span></h2>
+    <p>जीवः स्वस्य ब्रह्मस्वरूपम् अजानन् देहमेव आत्मा इति मन्यते। अहं देहः, अहं कर्ता, अहं भोक्ता, अहं सुखी, अहं दुःखी इत्यादिरूपा बुद्धिः अविद्यया उत्पद्यते। देहात्मबुद्धेः कारणात् रागद्वेषादयः उत्पद्यन्ते। तेषां कारणात् कर्माणि, कर्मफलानि, जन्ममरणादिरूपः संसारश्च प्रवर्तते।</p>
+    <p>श्रीशङ्कराचार्याः ब्रह्मसूत्रभाष्यस्य अध्यासभाष्ये आत्मनि अनात्मनः तथा अनात्मनि आत्मनः अध्यासं संसारस्य मूलकारणत्वेन विवृण्वन्ति।<sup><a id="lka-r4" href="#lka-fn4" data-jump>४</a></sup> अतः अद्वैतवेदान्ते संसारः अविद्यामूलकः इति स्वीक्रियते। यावत् अविद्या वर्तते तावत् जीवः स्वस्य वास्तविकं स्वरूपं न जानाति।</p>
+  </section>
+
+  <section id="lka-s4">
+    <h2><span class="lv-n">४</span><span class="lv-h"><span class="lv-gl" data-translation-key="lka-g4"></span>मोक्षस्य स्वरूपम्</span></h2>
+    <p>अद्वैतवेदान्ते मोक्षः अविद्यानिवृत्तिरूपः। जीवः संसारदशायामपि परमार्थतः ब्रह्मैव अस्ति। अतः ब्रह्मस्वरूपावाप्तिः इत्युक्ते अप्राप्तस्य वस्तुनः नूतनतया प्राप्तिः न अभिप्रेता। अपि तु अहं ब्रह्म नास्मि, ब्रह्मणः पृथक् अस्मि इत्यादिरूपस्य अज्ञानस्य निवृत्तिः अभिप्रेता।</p>
+    <p>यथा रज्जौ सर्पभ्रमः उत्पद्यते, किन्तु यदा रज्जोः यथार्थज्ञानं भवति तदा सर्पभ्रमः निवर्तते, तथैव आत्मनि संसारस्य अध्यस्तत्वं तत्त्वज्ञानेन निवर्तते। रज्जुः नूतनतया उत्पन्ना न भवति, केवलं सर्पभ्रमः एव निवर्तते। एवमेव जीवस्य ब्रह्मत्वं नूतनतया न जायते, अपि तु अविद्यानिवृत्तौ तदेव स्वरूपं प्रकाशते।</p>
+    <p>अतः अविद्यानिवृत्तिपूर्वकं नित्यसिद्धब्रह्मस्वरूपस्य साक्षात्कारः एव अद्वैतमते मोक्षः।<sup><a id="lka-r5" href="#lka-fn5" data-jump>५</a></sup></p>
+  </section>
+
+  <section id="lka-s5">
+    <h2><span class="lv-n">५</span><span class="lv-h"><span class="lv-gl" data-translation-key="lka-g5"></span>ज्ञानस्य मोक्षसाधनत्वम्</span></h2>
+    <p>अद्वैतवेदान्ते ब्रह्मात्मैक्यज्ञानमेव मोक्षस्य साक्षात् साधनम्। कर्म, उपासना, यज्ञादिकर्माणि चित्तशुद्धये तथा ज्ञानोत्पत्तियोग्यतासम्पादनाय उपकुर्वन्ति। परन्तु अविद्यानिवृत्तिः तत्त्वज्ञानेन एव भवति। अतः ज्ञानमेव मोक्षस्य साक्षात् कारणम् इति अद्वैतसिद्धान्तः।</p>
+    <p>ब्रह्मसूत्रे ‘शास्त्रयोनित्वात्’ तथा ‘तत्तु समन्वयात्’ इत्यादिसूत्रैः ब्रह्मज्ञानस्य शास्त्राधीनत्वं प्रतिपाद्यते।<sup><a id="lka-r6" href="#lka-fn6" data-jump>६</a></sup> उपनिषद्वाक्यानां श्रवणेन ब्रह्मात्मैक्यस्य ज्ञानम् उत्पद्यते। ततः मननद्वारा संशयाः निवर्तन्ते तथा निदिध्यासनद्वारा ज्ञानस्य दृढता भवति।</p>
+    <p>अतः श्रवणं, मननं, निदिध्यासनं च ब्रह्मज्ञानस्य दृढीकरणाय महत्त्वपूर्णानि साधनानि भवन्ति।</p>
+  </section>
+
+  <section id="lka-s6">
+    <h2><span class="lv-n">६</span><span class="lv-h"><span class="lv-gl" data-translation-key="lka-g6"></span>जीवन्मुक्तिः</span></h2>
+    <p>अद्वैतवेदान्ते जीवन्मुक्तिः अपि स्वीक्रियते। यः पुरुषः ब्रह्मात्मैक्यज्ञानं प्राप्तवान्, सः शरीरस्य विद्यमानत्वेऽपि संसारबन्धनात् मुक्तः भवति। प्रारब्धकर्मवशात् तस्य शरीरं यावत् तिष्ठति तावत् सः शरीरधारणं करोति। किन्तु अहं कर्ता, अहं भोक्ता इत्यादिरूपः अभिमानः तस्मिन् न भवति।</p>
+    <p>अतः तत्त्वज्ञानं प्राप्तवान् पुरुषः जीवन्नेव मुक्तः भवति। एषा अवस्था जीवन्मुक्तिः इति कथ्यते। प्रारब्धकर्मणः समाप्तौ शरीरस्य पतनं भवति। तदनन्तरं विदेहमुक्तिः इति व्यवह्रियते।<sup><a id="lka-r7" href="#lka-fn7" data-jump>७</a></sup></p>
+  </section>
+
+  <section id="lka-s7">
+    <h2><span class="lv-n">७</span><span class="lv-h"><span class="lv-gl" data-translation-key="lka-g7"></span>उपसंहारः</span></h2>
+    <p>एवं अद्वैतवेदान्तानुसारं मोक्षः अविद्यानिवृत्तिपूर्वकनित्यसिद्धब्रह्मस्वरूपस्य साक्षात्कारः। जीवः परमार्थतः ब्रह्मैव, किन्तु अविद्यया स्वस्य वास्तविकं स्वरूपम् अजानन् संसारं अनुभवति। तत्त्वज्ञानस्य उत्पत्तौ अविद्या निवर्तते तथा जीवस्य ब्रह्मस्वरूपं प्रकाशते।</p>
+    <p>अतः मोक्षः नाम अप्राप्तस्य प्राप्तिः न, अपि तु नित्यप्राप्तस्य स्वरूपस्य अवगमः। ब्रह्मात्मैक्यज्ञानमेव मोक्षस्य साक्षात् साधनम्। अस्मिन् ज्ञाने दृढे जाते जीवः जीवन्नेव मुक्तः भवति। इति अद्वैतवेदान्ते मोक्षस्य संक्षिप्तं स्वरूपम्।</p>
+  </section>
+
+  <p class="lv-iti" aria-hidden="true">॥ इति ॥</p>
+
+  <section class="lv-box lv-notes" id="lka-notes">
+    <h2><span class="lv-gl" data-translation-key="lka-g-fn"></span>पादटिप्पण्यः</h2>
+    <ol>
+      <li id="lka-fn1"><span>१</span><span>अद्वैतवेदान्तपरम्परायां प्रसिद्धानि चत्वारि महावाक्यानि — ‘प्रज्ञानं ब्रह्म’ (ऐतरेयोपनिषत् ३.३), ‘अहं ब्रह्मास्मि’ (बृहदारण्यकोपनिषत् १.४.१०), ‘तत्त्वमसि’ (छान्दोग्योपनिषत् ६.८.७), ‘अयमात्मा ब्रह्म’ (माण्डूक्योपनिषत् २) इति।<a class="lv-fb" href="#lka-r1" data-jump aria-label="back">↩</a></span></li>
+      <li id="lka-fn2"><span>२</span><span>छान्दोग्योपनिषत् ६.८.७ — ‘तत्त्वमसि श्वेतकेतो’।<a class="lv-fb" href="#lka-r2" data-jump aria-label="back">↩</a></span></li>
+      <li id="lka-fn3"><span>३</span><span>बृहदारण्यकोपनिषत् १.४.१० — ‘अहं ब्रह्मास्मि’।<a class="lv-fb" href="#lka-r3" data-jump aria-label="back">↩</a></span></li>
+      <li id="lka-fn4"><span>४</span><span>श्रीशङ्कराचार्यकृतं ब्रह्मसूत्रभाष्यम्, अध्यासभाष्यम्। अत्र आत्मानात्मनोः परस्पराध्यासः संसारस्य मूलकारणत्वेन विवेचितः।<a class="lv-fb" href="#lka-r4" data-jump aria-label="back">↩</a></span></li>
+      <li id="lka-fn5"><span>५</span><span>मुण्डकोपनिषत् ३.२.९ — ‘ब्रह्मविद् ब्रह्मैव भवति’। अस्य वाक्यस्य अद्वैतार्थः ब्रह्मात्मैक्यज्ञानद्वारा स्वरूपसाक्षात्कारः इति।<a class="lv-fb" href="#lka-r5" data-jump aria-label="back">↩</a></span></li>
+      <li id="lka-fn6"><span>६</span><span>ब्रह्मसूत्रम् १.१.३–४; श्रीशङ्कराचार्यकृतं ब्रह्मसूत्रभाष्यम्। भगवद्गीताभाष्ये ४.३८ तथा १३.२ इत्यत्रापि ज्ञानस्य महत्त्वं विवेचितम्।<a class="lv-fb" href="#lka-r6" data-jump aria-label="back">↩</a></span></li>
+      <li id="lka-fn7"><span>७</span><span>श्रीशङ्कराचार्यकृतं ब्रह्मसूत्रभाष्यम्, चतुर्थाध्यायः, प्रथमपादः; भगवद्गीताभाष्यम् ५.१३ तथा ५.१७। जीवन्मुक्तिविषये अद्वैतपरम्परायां विवेकचूडामणिः अपि द्रष्टव्यः।<a class="lv-fb" href="#lka-r7" data-jump aria-label="back">↩</a></span></li>
+      <li id="lka-fn8"><span>८</span><span>तैत्तिरीयोपनिषत् २.१.१ — ‘सत्यं ज्ञानमनन्तं ब्रह्म’। ब्रह्मणः स्वरूपनिरूपणे एतद्वाक्यं प्रमुखं प्रमाणम्।</span></li>
+    </ol>
+  </section>
+
+  <section class="lv-box lv-refs">
+    <h2><span class="lv-gl" data-translation-key="lka-g-ref"></span>आधारग्रन्थाः <small>(Primary Texts)</small></h2>
+    <ul>
+      <li><span></span><span>उपनिषदः — छान्दोग्योपनिषत्, बृहदारण्यकोपनिषत्, मुण्डकोपनिषत्, तैत्तिरीयोपनिषत्, माण्डूक्योपनिषत्।</span></li>
+      <li><span></span><span>ब्रह्मसूत्राणि — श्रीबादरायणप्रणीतानि, श्रीशङ्कराचार्यकृतभाष्यसहितानि।</span></li>
+      <li><span></span><span>श्रीमद्भगवद्गीता — श्रीशङ्कराचार्यकृतभाष्यसहिता।</span></li>
+      <li><span></span><span>उपदेशसाहस्री — श्रीशङ्करभगवत्पादाचार्यविरचिता।</span></li>
+      <li><span></span><span>विवेकचूडामणिः — श्रीशङ्कराचार्यपरम्परायां प्रसिद्धः प्रकरणग्रन्थः।</span></li>
+    </ul>
+  </section>
+
+  
+    <div class="lv-end">
+      <a class="lv-pill" href="#/lekhanam" data-lv-list><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-translation-key="lka-more">अन्ये लेखाः</span></a>
+      <a class="lv-pill lv-ghost" href="#home" data-lv-home><span data-translation-key="lkv-home">मुख्यपृष्ठम्</span></a>
+    </div>
+  </article>
+  <div class="lv-foot"><span data-translation-key="footer-text">&copy; 2026 Team Trayee. सर्वे अधिकाराः सुरक्षिताः।</span></div>
+</div>
+<script>
+/* लेखनम् in-page views: #/lekhanam (list) and #/lekhanam/moksha (article) */
+(function(){
+  const root=document.documentElement, v=document.getElementById('lkv'); if(!v) return;
+  const list=document.getElementById('lv-list'), art=document.getElementById('lv-art'), back=document.getElementById('lv-back'), lbl=document.getElementById('lv-back-lbl');
+  const bar=v.querySelector('.lv-progress'), mainLang=document.getElementById('lang-btn'), mainTheme=document.getElementById('theme-btn');
+  let cur='main', prev='none', title=document.title, booted=false, backHist=false;
+  const routeOf=h=>/^#\/lekhanam\/moksha/.test(h)?'art':/^#\/lekhanam\/?$/.test(h)?'list':'main';
+  const L=()=>translations[root.lang==='en'?'en':'sa']||{};
+  function syncLang(){document.getElementById('lv-lang').textContent=mainLang.textContent}
+  function setTitle(){document.title=(cur==='art'?document.querySelector('#lv-art h1').textContent:document.querySelector('#lv-list h1').textContent)+' · Team Trayee'}
+  function show(){
+    const r=routeOf(location.hash);
+    if(r===cur){booted=true;return}
+    prev=booted?cur:'none'; cur=r; booted=true;
+    if(r==='main'){v.hidden=true;root.classList.remove('lv-open');document.title=title;return}
+    if(prev==='main'||prev==='none') title=document.title;
+    v.hidden=false; root.classList.add('lv-open');
+    list.hidden=r!=='list'; art.hidden=r!=='art';
+    // where "back" goes: the way the reader came
+    const toList=r==='art'&&prev!=='main';
+    backHist=(r==='art'&&(prev==='main'||prev==='list'))||(r==='list'&&prev==='main');
+    lbl.dataset.translationKey=toList?'lekhanam-title':'lkv-home';
+    if(L()[lbl.dataset.translationKey]) lbl.innerHTML=L()[lbl.dataset.translationKey];
+    back.setAttribute('href',toList?'#/lekhanam':'#home');
+    v.scrollTop=0; prog(); syncLang(); setTitle();
+    v.focus({preventScroll:true});
+  }
+  v.tabIndex=-1;
+  function prog(){const h=v.scrollHeight-v.clientHeight;bar.style.setProperty('--p',cur==='art'&&h>0?Math.min(1,v.scrollTop/h):0)}
+  v.addEventListener('scroll',prog,{passive:true});
+  back.addEventListener('click',e=>{if(backHist){e.preventDefault();history.back()}});
+  v.querySelectorAll('[data-lv-home]').forEach(a=>a.addEventListener('click',e=>{if(prev==='main'){e.preventDefault();history.back()}}));
+  v.querySelectorAll('[data-lv-list]').forEach(a=>a.addEventListener('click',e=>{if(prev==='list'){e.preventDefault();history.back()}}));
+  // footnotes / contents: scroll inside the view without touching the route
+  v.addEventListener('click',e=>{
+    const a=e.target.closest('a[data-jump]'); if(!a) return;
+    e.preventDefault(); const t=document.getElementById(a.getAttribute('href').slice(1)); if(!t) return;
+    t.scrollIntoView({behavior:'smooth',block:'start'});
+    if(t.tagName==='LI'){t.classList.add('lv-hit');setTimeout(()=>t.classList.remove('lv-hit'),1600)}
+  });
+  document.getElementById('lv-lang').addEventListener('click',()=>{mainLang.click();syncLang();setTitle()});
+  document.getElementById('lv-theme').addEventListener('click',()=>mainTheme&&mainTheme.click());
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur!=='main'&&!document.querySelector('dialog[open]')) back.click()});
+  addEventListener('hashchange',show); show();
 })();
 </script>
 </body>
