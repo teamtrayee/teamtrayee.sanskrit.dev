@@ -764,76 +764,6 @@ html[data-theme=dark] #publications .pub .btn{border-color:#e3b25c}
 /* r13: header nav fits 10 items */
 nav.desktop{gap:clamp(.6rem,.95vw,1.25rem)}
 @media(max-width:1380px){html[lang=en] nav.desktop{font-size:.93rem}}
-/* r13: लेखनम् (Articles) - palm-leaf manuscript cards */
-#lekhanam{position:relative;overflow:hidden;background:radial-gradient(60% 50% at 50% 0,rgba(251,191,36,.14),transparent 70%),linear-gradient(180deg,#fffaf3 0%,#fdf1e1 100%)}
-#lekhanam::before{content:"";position:absolute;right:-2rem;top:3rem;width:min(26rem,60vw);aspect-ratio:1;opacity:.07;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%236b1418' stroke-width='.8' stroke-linecap='round'%3E%3Cpath d='M18 92C34 66 58 36 92 6C70 34 50 56 30 76'/%3E%3Cpath d='M92 6C66 18 42 38 26 70C40 62 56 52 70 38'/%3E%3Cpath d='M84 14L74 18M78 22L66 26M72 30L58 34M64 38L50 42M56 46L42 50M48 54L36 58'/%3E%3Cpath d='M14 96L22 84'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
-#lekhanam .wrap{position:relative}
-.lk-list{display:grid;gap:1.6rem;max-width:56rem;margin-inline:auto}
-.card.lk-leaf{position:relative;display:grid;grid-template-columns:5.5rem minmax(0,1fr);padding:0;text-align:left;border-radius:1.6rem 2.4rem 1.6rem 2.4rem;overflow:hidden;
- color:#3a1d08;border:1px solid rgba(150,95,30,.38);
- background:repeating-linear-gradient(180deg,rgba(120,72,20,.055) 0 1px,transparent 1px 6px),radial-gradient(130% 90% at 50% 50%,transparent 55%,rgba(150,90,30,.18) 100%),linear-gradient(170deg,#f8e6bd 0%,#f1d59b 55%,#ebc98a 100%);
- box-shadow:inset 0 1px 0 rgba(255,250,235,.8),inset 0 -2px 0 rgba(150,95,30,.12),0 30px 60px -34px rgba(120,60,10,.7),0 6px 16px -10px rgba(120,60,10,.3);
- transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .4s}
-.card.lk-leaf:hover{transform:translateY(-5px);border-color:rgba(150,95,30,.55);box-shadow:inset 0 1px 0 rgba(255,250,235,.8),0 40px 70px -34px rgba(120,60,10,.8),0 0 36px -16px rgba(227,178,92,.7)}
-.lk-side{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.4rem 0;border-right:1px solid rgba(120,60,20,.28);box-shadow:3px 0 0 -2px rgba(120,60,20,.18)}
-.lk-hole{position:relative;width:1rem;height:1rem;border-radius:50%;background:radial-gradient(circle at 50% 40%,#6e4416,#3a2108);box-shadow:inset 0 1px 2px rgba(0,0,0,.5),0 1px 0 rgba(255,250,235,.7)}
-.lk-hole::after{content:"";position:absolute;left:50%;top:50%;width:.22rem;height:2.6rem;margin-left:-.11rem;border-radius:1rem;background:linear-gradient(180deg,#b3262a,#7d1418);box-shadow:0 1px 2px rgba(0,0,0,.25);transform-origin:50% 0;animation:lk-sway 5s ease-in-out infinite}
-@keyframes lk-sway{50%{transform:rotate(7deg)}}
-@media (prefers-reduced-motion:reduce){.lk-hole::after{animation:none}}
-.lk-num{display:grid;place-items:center;width:2.9rem;height:2.9rem;margin-top:2.3rem;border-radius:50%;font-family:var(--display);font-size:1.45rem;line-height:1;color:#fff3dc;background:radial-gradient(circle at 35% 30%,#a03033,#6a1316 70%);border:1px solid #e3b25c;box-shadow:0 0 0 3px rgba(227,178,92,.18),0 8px 16px -8px rgba(110,18,22,.8)}
-.lk-body{padding:1.7rem 2rem 1.5rem 1.8rem;border-left:1px solid rgba(255,250,235,.55);min-width:0}
-.card.lk-leaf .lk-kick{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-size:.82rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#8a4a12;margin-bottom:.55rem}
-html[lang=sa] .card.lk-leaf .lk-kick{letter-spacing:0;text-transform:none;font-size:.9rem}
-.lk-kick i{width:.3rem;height:.3rem;border-radius:50%;background:#c9973f}
-.card.lk-leaf h3{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.3;color:#6b1418;margin:0;text-wrap:balance}
-.card.lk-leaf h3::after{display:none}
-.card.lk-leaf .lk-sub{font-family:var(--display);font-style:italic;color:#8a4a12;font-size:1.08rem;line-height:1.5;margin:.25rem 0 .8rem}
-.card.lk-leaf .lk-by{display:flex;align-items:center;gap:.55rem;font-size:.98rem;font-weight:600;color:#5a2a0a;margin-bottom:.9rem}
-.lk-by::before{content:"";width:1.6rem;height:1px;background:#a86a2a;flex:none}
-.card.lk-leaf .lk-ex{font-family:var(--display);font-size:1.06rem;line-height:1.95;color:#3a1d08;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:1rem}
-.lk-tags{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;margin-bottom:1.3rem}
-.lk-tags li{font-size:.85rem;line-height:1.3;padding:.3rem .75rem;border-radius:999px;color:#6b1418;background:rgba(255,250,235,.55);border:1px solid rgba(150,95,30,.35)}
-.lk-foot{display:flex;align-items:center;justify-content:space-between;gap:.8rem 1rem;flex-wrap:wrap;padding-top:1rem;border-top:1px dashed rgba(120,60,20,.35)}
-.card.lk-leaf .lk-meta{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font-size:.92rem;line-height:1.5;color:#6a3a14;margin:0}
-.lk-meta>span{display:inline-flex;align-items:center;gap:.4rem}
-.lk-meta i{color:#a86a2a;font-size:.85rem}
-.lk-read{display:inline-flex;align-items:center;gap:.65rem;padding:.72rem 1.2rem .72rem 1.5rem;border-radius:999px;font-weight:600;color:#fff6ea;
- background:radial-gradient(90% 120% at 30% 0,rgba(255,255,255,.18),transparent 55%),linear-gradient(180deg,#8e2224 0%,#6a1316 55%,#4e0c0f 100%);border:1px solid #e3b25c;
- box-shadow:inset 0 1px 0 rgba(255,226,170,.45),0 0 0 3px rgba(227,178,92,.14),0 14px 26px -12px rgba(110,18,22,.8);transition:transform .25s,filter .25s}
-.lk-read::before{content:"";position:absolute;inset:0;z-index:1}
-.lk-read::after{content:"";width:.48rem;height:.48rem;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);transition:transform .25s}
-.card.lk-leaf:hover .lk-read{filter:brightness(1.08);transform:translateY(-1px)}
-.card.lk-leaf:hover .lk-read::after{transform:translateX(3px) rotate(45deg)}
-.card.lk-leaf:has(.lk-read:focus-visible){outline:2px solid var(--orange);outline-offset:4px}
-.lk-read:focus-visible{outline:none}
-html[data-theme=dark] #lekhanam{background:radial-gradient(60% 50% at 50% 0,rgba(251,191,36,.08),transparent 70%),linear-gradient(180deg,#140904 0%,#1a0c05 100%)}
-html[data-theme=dark] #lekhanam::before{opacity:.06;filter:invert(1) sepia(1) saturate(3) hue-rotate(5deg)}
-html[data-theme=dark] .card.lk-leaf{color:#f7e9d2;border-color:rgba(251,191,36,.3);
- background:repeating-linear-gradient(180deg,rgba(251,191,36,.035) 0 1px,transparent 1px 6px),radial-gradient(130% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.35) 100%),linear-gradient(170deg,#3a220f 0%,#2b180a 55%,#221206 100%);
- box-shadow:inset 0 1px 0 rgba(251,191,36,.14),0 30px 60px -30px rgba(0,0,0,.95)}
-html[data-theme=dark] .card.lk-leaf:hover{border-color:rgba(251,191,36,.5);box-shadow:inset 0 1px 0 rgba(251,191,36,.18),0 40px 70px -32px rgba(0,0,0,1),0 0 36px -16px rgba(251,191,36,.45)}
-html[data-theme=dark] .lk-side{border-right-color:rgba(251,191,36,.2);box-shadow:3px 0 0 -2px rgba(251,191,36,.12)}
-html[data-theme=dark] .lk-body{border-left-color:rgba(251,191,36,.06)}
-html[data-theme=dark] .lk-hole{background:radial-gradient(circle at 50% 40%,#0b0502,#000);box-shadow:inset 0 1px 2px #000,0 1px 0 rgba(251,191,36,.18)}
-html[data-theme=dark] .card.lk-leaf h3{color:#ffd98a}
-html[data-theme=dark] .card.lk-leaf .lk-sub,html[data-theme=dark] .card.lk-leaf .lk-kick{color:#e8b65a}
-html[data-theme=dark] .card.lk-leaf .lk-by{color:#f2d7a6}
-html[data-theme=dark] .card.lk-leaf .lk-ex{color:rgba(247,233,210,.86)}
-html[data-theme=dark] .lk-tags li{color:#f7e3c0;background:rgba(251,191,36,.07);border-color:rgba(251,191,36,.28)}
-html[data-theme=dark] .lk-foot{border-top-color:rgba(251,191,36,.25)}
-html[data-theme=dark] .card.lk-leaf .lk-meta{color:rgba(247,233,210,.72)}
-html[data-theme=dark] .lk-meta i{color:#e8b65a}
-@media(max-width:620px){
- .card.lk-leaf{grid-template-columns:1fr;border-radius:1.5rem}
- .lk-side{flex-direction:row;justify-content:flex-start;padding:.85rem 1.3rem;border-right:0;box-shadow:none;border-bottom:1px solid rgba(120,60,20,.28)}
- .lk-hole::after{width:2.4rem;height:.2rem;margin:-.1rem 0 0;transform-origin:0 50%;animation-name:lk-sway2}
- @keyframes lk-sway2{50%{transform:rotate(6deg)}}
- .lk-num{margin:0 0 0 2.5rem;width:2.5rem;height:2.5rem;font-size:1.25rem}
- .lk-body{padding:1.2rem 1.25rem 1.3rem;border-left:0}
- .lk-foot{flex-direction:column;align-items:stretch}
- .lk-read{justify-content:center}
- html[data-theme=dark] .lk-side{border-bottom-color:rgba(251,191,36,.2)}
-}
 </style>
 </head>
 <body>
@@ -849,7 +779,7 @@ html[data-theme=dark] .lk-meta i{color:#e8b65a}
       <a href="#shastram" data-translation-key="nav-shastram">शास्त्रग्रन्थाः</a>
       <a href="#courses" data-translation-key="nav-courses">सद्भाषितम्</a>
       <a href="#publications" data-translation-key="nav-publications">वाङ्मयभारती</a>
-      <a href="#lekhanam" data-translation-key="nav-lekhanam">लेखनम्</a>
+      <a href="lekhanam/" data-translation-key="nav-lekhanam">लेखनम्</a>
       <a href="#connect-us" data-translation-key="nav-connect">सम्पर्कः</a>
       <a href="#parvani" data-translation-key="nav-parva">पर्वाणि</a>
       <a href="#social-media" data-translation-key="nav-social">माध्यमः</a>
@@ -871,7 +801,7 @@ html[data-theme=dark] .lk-meta i{color:#e8b65a}
       <a href="#shastram" data-translation-key="nav-shastram">शास्त्रग्रन्थाः</a>
       <a href="#courses" data-translation-key="nav-courses">सद्भाषितम्</a>
       <a href="#publications" data-translation-key="nav-publications">वाङ्मयभारती</a>
-      <a href="#lekhanam" data-translation-key="nav-lekhanam">लेखनम्</a>
+      <a href="lekhanam/" data-translation-key="nav-lekhanam">लेखनम्</a>
       <a href="#connect-us" data-translation-key="nav-connect">सम्पर्कः</a>
       <a href="#parvani" data-translation-key="nav-parva">पर्वाणि</a>
       <a href="#social-media" data-translation-key="nav-social">माध्यमः</a>
@@ -1091,31 +1021,6 @@ html[data-theme=dark] .lk-meta i{color:#e8b65a}
   </div>
 </section>
 
-<section id="lekhanam">
-  <div class="wrap">
-    <h2 class="sec-title"><i class="fa-solid fa-feather-pointed title-ico" aria-hidden="true"></i><span data-translation-key="lekhanam-title">लेखनम्</span></h2>
-    <div class="orn"><i>❖</i></div>
-    <p class="intro" data-translation-key="lekhanam-intro">अत्र अस्माकं भारतीबन्धूनां संस्कृतेन विरचिताः शास्त्रीयाः लेखाः प्रकाश्यन्ते।</p>
-    <div class="lk-list">
-      <article class="card lk-leaf">
-        <div class="lk-side" aria-hidden="true"><span class="lk-hole"></span><span class="lk-num">१</span></div>
-        <div class="lk-body">
-          <p class="lk-kick"><span data-translation-key="lk-1-cat">अद्वैतवेदान्तः</span><i aria-hidden="true"></i><span data-translation-key="lk-lang">संस्कृतम्</span></p>
-          <h3 data-translation-key="lk-1-title">अद्वैतवेदान्ते मोक्षस्वरूपम्</h3>
-          <p class="lk-sub" data-translation-key="lk-1-sub">Mokṣa in Advaita Vedānta</p>
-          <p class="lk-by" data-translation-key="lk-1-author">लेखकः — भोजराजः टी</p>
-          <p class="lk-ex" data-translation-key="lk-1-excerpt">अद्वैतवेदान्ते मोक्षः परमपुरुषार्थत्वेन स्वीक्रियते। जीवब्रह्मणोरैक्यज्ञानद्वारा अविद्यानिवृत्तिः एव मोक्षः इति अस्य दर्शनस्य मुख्यः सिद्धान्तः। जीवः परमार्थतः ब्रह्मस्वरूपः एव, किन्तु अविद्यया स्वस्य वास्तविकं स्वरूपम् अजानन् संसारबन्धनम् अनुभवति।</p>
-          <ul class="lk-tags" data-translation-key="lk-1-tags"><li>मोक्षः</li><li>ब्रह्मात्मैक्यम्</li><li>अविद्या</li><li>तत्त्वज्ञानम्</li><li>जीवन्मुक्तिः</li></ul>
-          <div class="lk-foot">
-            <p class="lk-meta"><span><i class="fa-regular fa-clock" aria-hidden="true"></i><span data-translation-key="lk-1-time">पठनकालः — ५ निमेषाः</span></span><span><i class="fa-solid fa-list-ol" aria-hidden="true"></i><span data-translation-key="lk-1-parts">७ विभागाः · ८ पादटिप्पण्यः</span></span></p>
-            <a class="lk-read" id="lk-1-link" href="lekhanam/moksha.html"><span data-translation-key="lk-read-btn">पठ्यताम्</span></a>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
 <section id="connect-us">
   <div class="wrap">
     <h2 class="sec-title"><i class="fa-solid fa-envelope title-ico" aria-hidden="true"></i><span data-translation-key="connect-title">सम्पर्कः</span></h2>
@@ -1209,7 +1114,7 @@ html[data-theme=dark] .lk-meta i{color:#e8b65a}
           <li><a href="#shastram" data-translation-key="nav-shastram">शास्त्रग्रन्थाः</a></li>
           <li><a href="#courses" data-translation-key="nav-courses">सद्भाषितम्</a></li>
           <li><a href="#publications" data-translation-key="nav-publications">वाङ्मयभारती</a></li>
-          <li><a href="#lekhanam" data-translation-key="nav-lekhanam">लेखनम्</a></li>
+          <li><a href="lekhanam/" data-translation-key="nav-lekhanam">लेखनम्</a></li>
         </ul>
       </nav>
       <div>
@@ -1876,14 +1781,7 @@ const translations = {
                 }
             };
 Object.assign(translations.en,{
-  'nav-lekhanam':'Articles','lekhanam-title':'Articles',
-  'lekhanam-intro':'Scholarly articles written in Sanskrit by our Bharati friends.',
-  'lk-1-cat':'Advaita Vedānta','lk-lang':'In Sanskrit',
-  'lk-1-title':'Mokṣa in Advaita Vedānta','lk-1-sub':'अद्वैतवेदान्ते मोक्षस्वरूपम्',
-  'lk-1-author':'Author — Bhojaraja T',
-  'lk-1-excerpt':'In Advaita Vedānta, mokṣa is accepted as the highest goal of human life. Its central teaching is that liberation is nothing but the removal of ignorance through knowing the oneness of the self and Brahman. The self is truly Brahman, yet, not knowing its own nature because of ignorance, it lives in the bondage of saṃsāra.',
-  'lk-1-tags':'<li>Mokṣa</li><li>Oneness of Ātman and Brahman</li><li>Avidyā</li><li>Tattvajñāna</li><li>Jīvanmukti</li>',
-  'lk-1-time':'5 min read','lk-1-parts':'7 sections · 8 footnotes','lk-read-btn':'Read',
+  'nav-lekhanam':'Articles',
   'hero-eyebrow':'Team Trayee · Sanskrit',
   'hero-welcome':'Welcome, <em>everyone</em>',
   'hero-tag':'Team Trayee is devoted to spreading the Indian Ārṣa tradition',
@@ -1893,14 +1791,7 @@ Object.assign(translations.en,{
   'oc-badge-live':'Available now','oc-badge-soon':'Coming soon','foot-sections':'Sections'
 });
 Object.assign(translations.sa,{
-  'nav-lekhanam':'लेखनम्','lekhanam-title':'लेखनम्',
-  'lekhanam-intro':'अत्र अस्माकं भारतीबन्धूनां संस्कृतेन विरचिताः शास्त्रीयाः लेखाः प्रकाश्यन्ते।',
-  'lk-1-cat':'अद्वैतवेदान्तः','lk-lang':'संस्कृतम्',
-  'lk-1-title':'अद्वैतवेदान्ते मोक्षस्वरूपम्','lk-1-sub':'Mokṣa in Advaita Vedānta',
-  'lk-1-author':'लेखकः — भोजराजः टी',
-  'lk-1-excerpt':'अद्वैतवेदान्ते मोक्षः परमपुरुषार्थत्वेन स्वीक्रियते। जीवब्रह्मणोरैक्यज्ञानद्वारा अविद्यानिवृत्तिः एव मोक्षः इति अस्य दर्शनस्य मुख्यः सिद्धान्तः। जीवः परमार्थतः ब्रह्मस्वरूपः एव, किन्तु अविद्यया स्वस्य वास्तविकं स्वरूपम् अजानन् संसारबन्धनम् अनुभवति।',
-  'lk-1-tags':'<li>मोक्षः</li><li>ब्रह्मात्मैक्यम्</li><li>अविद्या</li><li>तत्त्वज्ञानम्</li><li>जीवन्मुक्तिः</li>',
-  'lk-1-time':'पठनकालः — ५ निमेषाः','lk-1-parts':'७ विभागाः · ८ पादटिप्पण्यः','lk-read-btn':'पठ्यताम्',
+  'nav-lekhanam':'लेखनम्',
   'hero-eyebrow':'Team त्रयी · संस्कृतम्',
   'hero-welcome':'सर्वेषां <em>स्वागतम्</em>',
   'hero-tag':'“Team त्रयी” गणोऽयं भारतीयार्षपरम्परायाः प्रचारणे रतः',
@@ -1920,7 +1811,7 @@ Object.assign(translations.sa,{
       if(v!==undefined) el.innerHTML=v;
     });
     $('#lang-btn').textContent=l==='en'?'संस्कृतम्':'English';
-    const lk=$('#lk-1-link'); if(lk) lk.href='lekhanam/moksha.html'+(l==='en'?'?lang=en':'');
+    document.querySelectorAll('a[href^="lekhanam/"]').forEach(a=>a.href='lekhanam/'+(l==='en'?'?lang=en':''));
     $('#search-input').placeholder=translations[l]['search-placeholder'];
     $('#search-btn').setAttribute('aria-label',translations[l]['search-label']);
   }
@@ -2010,7 +1901,7 @@ Object.assign(translations.sa,{
 
   // Search
   const sDlg=$('#search-dialog'), sIn=$('#search-input'), sOut=$('#search-results'), sHint=$('#search-hint'), sEmpty=$('#search-empty');
-  const secTitle={about:'about-title',parvani:'parva-title','online-courses':'online-title',saidhubhih:'gallery-title',shastram:'shastram-title',courses:'courses-title',publications:'publications-title',lekhanam:'lekhanam-title','connect-us':'connect-title',video:'video-title','social-media':'social-media-title'};
+  const secTitle={about:'about-title',parvani:'parva-title','online-courses':'online-title',saidhubhih:'gallery-title',shastram:'shastram-title',courses:'courses-title',publications:'publications-title','connect-us':'connect-title',video:'video-title','social-media':'social-media-title'};
   const strip=h=>h.replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,'').replace(/[\u200c\u200d]/g,'').replace(/\s+/g,' ').trim();
   const fold=t=>t.normalize('NFC').toLowerCase();
   const rx=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
