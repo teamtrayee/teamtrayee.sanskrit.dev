@@ -38,8 +38,8 @@ img{max-width:100%;display:block}
 .wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
 
 /* Header */
-header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft);transition:box-shadow .3s,border-color .3s}
-header.scrolled{box-shadow:0 12px 30px -22px rgba(194,65,12,.55);border-color:var(--line)}
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);border-bottom:.5px solid rgba(0,0,0,.1);box-shadow:inset 0 -1px 0 rgba(255,255,255,.5);transition:box-shadow .3s,border-color .3s,background .3s}
+header.scrolled{background:rgba(255,255,255,.66);box-shadow:inset 0 -1px 0 rgba(255,255,255,.5),0 10px 30px -18px rgba(0,0,0,.22);border-color:rgba(0,0,0,.12)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:4.5rem;gap:1rem}
 .brand{font-family:var(--display);font-size:1.45rem;color:var(--ink);display:flex;align-items:center;gap:.7rem;white-space:nowrap}
 .brand img{width:2.6rem;height:2.6rem;border-radius:50%;background:var(--white);border:1.5px solid var(--yellow);padding:2px}
@@ -475,7 +475,8 @@ html[data-theme=dark] .lamp-btn .l-wick{stroke:#fbbf24}
 html[data-theme=dark]{color-scheme:dark;--white:#1c0f07;--tint:#26140a;--ink:#f7e9d2;--ink-soft:rgba(247,233,210,.7);--orange-deep:#fb923c;--line:rgba(251,191,36,.22);--line-soft:rgba(251,191,36,.12);--shadow:0 24px 50px -28px rgba(0,0,0,.85);--gold:#fbbf24}
 html[data-theme=dark],html[data-theme=dark] body{background:#120803}
 html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:background-color .55s ease,color .55s ease,border-color .55s ease,box-shadow .55s ease,fill .55s ease!important}
-html[data-theme=dark] header{background:rgba(18,8,3,.82)}
+html[data-theme=dark] header{background:rgba(22,16,12,.55);border-bottom-color:rgba(255,255,255,.1);box-shadow:inset 0 -1px 0 rgba(255,255,255,.04)}
+html[data-theme=dark] header.scrolled{background:rgba(22,16,12,.66);box-shadow:inset 0 -1px 0 rgba(255,255,255,.04),0 10px 30px -18px rgba(0,0,0,.7)}
 html[data-theme=dark] #mandala-bg .m-main{opacity:.07}
 html[data-theme=dark] .hero{background:radial-gradient(ellipse 75% 60% at 50% 0,rgba(251,191,36,.16),transparent 70%)}
 html[data-theme=dark] #online-courses,html[data-theme=dark] #shastram,html[data-theme=dark] #publications,html[data-theme=dark] #video{background:rgba(28,14,6,.82)}
@@ -938,6 +939,38 @@ html[data-theme=dark] #lkv .lv-tags li{background:rgba(251,191,36,.06)}
  #lkv .lv-lang{padding:.5rem .8rem;font-size:.82rem}
 }
 @media(max-width:350px){#lkv .lv-brand{display:none}}
+/* r15: glass reader bar, share + text size */
+#lkv .lv-bar{background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);border-bottom:.5px solid rgba(0,0,0,.1);box-shadow:inset 0 -1px 0 rgba(255,255,255,.5)}
+html[data-theme=dark] #lkv .lv-bar{background:rgba(22,16,12,.55);border-bottom-color:rgba(255,255,255,.1);box-shadow:inset 0 -1px 0 rgba(255,255,255,.04)}
+#lkv .lv-tools{display:flex;align-items:center;gap:.4rem}
+#lkv.lv-listmode .lv-tools{display:none}
+#lkv .lv-az{display:flex;align-items:center;height:2.4rem;border-radius:999px;border:1px solid var(--lv-line);background:var(--lv-card);overflow:hidden}
+#lkv .lv-az button{height:100%;min-width:2.5rem;padding:0 .55rem;border:0;background:none;color:var(--lv-maroon);font:700 .95rem/1 var(--body);cursor:pointer;transition:background .2s,opacity .2s}
+#lkv .lv-az button small{font-size:.72em;font-weight:700}
+#lkv .lv-az button+button{border-left:1px solid var(--lv-line)}
+#lkv .lv-az button:hover{background:rgba(150,95,30,.1)}
+#lkv .lv-az button:disabled{opacity:.35;cursor:default;background:none}
+#lkv .lv-ib:hover{background:rgba(150,95,30,.1)}
+#lkv .lv-toast{position:fixed;left:50%;bottom:max(1.4rem,env(safe-area-inset-bottom));z-index:5;transform:translate(-50%,1rem);opacity:0;pointer-events:none;padding:.6rem 1.15rem;border-radius:999px;font:600 .92rem var(--body);color:var(--lv-ink);background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);border:.5px solid rgba(0,0,0,.1);box-shadow:0 12px 30px -14px rgba(0,0,0,.3);transition:opacity .25s,transform .25s}
+html[data-theme=dark] #lkv .lv-toast{background:rgba(40,28,20,.7);border-color:rgba(255,255,255,.12)}
+#lkv .lv-toast.on{opacity:1;transform:translate(-50%,0)}
+#lkv{--lz:1}
+#lkv .lv-art p,#lkv .lv-art li,#lkv .lv-art li>span,#lkv .lv-art h2{overflow-wrap:anywhere}
+#lkv .lv-txt,#lkv .lv-art section p{font-size:calc(1.18rem*var(--lz))}
+#lkv .lv-art section p.lv-lead{font-size:calc(1.28rem*var(--lz))}
+#lkv .lv-notes li,#lkv .lv-refs li{font-size:calc(1.02rem*var(--lz))}
+#lkv .lv-toc a{font-size:calc(1.08rem*var(--lz))}
+@media(max-width:560px){
+ #lkv .lv-txt,#lkv .lv-art section p{font-size:calc(1.1rem*var(--lz))}
+ #lkv .lv-art section p.lv-lead{font-size:calc(1.15rem*var(--lz))}
+ #lkv .lv-back span{display:none}
+ #lkv .lv-back{padding:.45rem .55rem}
+ #lkv .lv-acts,#lkv .lv-tools{gap:.3rem}
+ #lkv .lv-ib,#lkv .lv-az{width:2.2rem;height:2.2rem}
+ #lkv .lv-az{width:auto}
+ #lkv .lv-az button{min-width:2.1rem;padding:0 .35rem;font-size:.88rem}
+}
+@media(max-width:400px){#lkv .lv-brand{display:none}}
 </style>
 </head>
 <body>
@@ -2485,6 +2518,10 @@ Object.assign(translations.sa,{
     <a class="lv-back" id="lv-back" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="lv-back-lbl" data-translation-key="lkv-home">मुख्यपृष्ठम्</span></a>
     <span class="lv-brand"><img src="https://cdn.jsdelivr.net/gh/teamtrayee/team-trayee-assets@main/tt.png" alt=""><span>Team Trayee</span></span>
     <div class="lv-acts">
+      <div class="lv-tools">
+        <div class="lv-az" role="group" aria-label="Text size"><button type="button" id="lv-zm" aria-label="Smaller text" title="A−">A<small>−</small></button><button type="button" id="lv-zp" aria-label="Larger text" title="A+">A<small>+</small></button></div>
+        <button class="lv-ib" id="lv-share" type="button" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H6.5A1.5 1.5 0 0 0 5 12.5v6A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-6a1.5 1.5 0 0 0-1.5-1.5H16"/></svg></button>
+      </div>
       <button class="lv-ib" id="lv-theme" type="button" aria-label="Dark mode" title="Dark mode"><svg class="lv-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="lv-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <button class="lv-lang" id="lv-lang" type="button">English</button>
     </div>
@@ -2629,6 +2666,7 @@ Object.assign(translations.sa,{
       <a class="lv-pill lv-ghost" href="#home" data-lv-home><span data-translation-key="lkv-home">मुख्यपृष्ठम्</span></a>
     </div>
   </article>
+  <div class="lv-toast" id="lv-toast" role="status" aria-live="polite"></div>
   <div class="lv-foot"><span data-translation-key="footer-text">&copy; 2026 Team Trayee. सर्वे अधिकाराः सुरक्षिताः।</span></div>
 </div>
 <script>
@@ -2649,7 +2687,7 @@ Object.assign(translations.sa,{
     if(r==='main'){v.hidden=true;root.classList.remove('lv-open');document.title=title;return}
     if(prev==='main'||prev==='none') title=document.title;
     v.hidden=false; root.classList.add('lv-open');
-    list.hidden=r!=='list'; art.hidden=r!=='art';
+    list.hidden=r!=='list'; art.hidden=r!=='art'; v.classList.toggle('lv-listmode',r==='list');
     // where "back" goes: the way the reader came
     const toList=r==='art'&&prev!=='main';
     backHist=(r==='art'&&(prev==='main'||prev==='list'))||(r==='list'&&prev==='main');
@@ -2674,6 +2712,23 @@ Object.assign(translations.sa,{
   });
   document.getElementById('lv-lang').addEventListener('click',()=>{mainLang.click();syncLang();setTitle()});
   document.getElementById('lv-theme').addEventListener('click',()=>mainTheme&&mainTheme.click());
+  // text size A− / A+ (remembered)
+  const Z=[.88,1,1.12,1.25,1.4], zm=document.getElementById('lv-zm'), zp=document.getElementById('lv-zp');
+  let zi=1; try{const k=Z.indexOf(+localStorage.getItem('tt-lz'));if(k>=0)zi=k}catch(e){}
+  function setZ(i){zi=Math.max(0,Math.min(Z.length-1,i));v.style.setProperty('--lz',Z[zi]);zm.disabled=zi===0;zp.disabled=zi===Z.length-1;try{localStorage.setItem('tt-lz',Z[zi])}catch(e){}}
+  setZ(zi); zm.addEventListener('click',()=>setZ(zi-1)); zp.addEventListener('click',()=>setZ(zi+1));
+  // share (phone share sheet, else copy link)
+  const toast=document.getElementById('lv-toast'); let tt;
+  function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2200)}
+  const en=()=>root.lang==='en';
+  document.getElementById('lv-share').addEventListener('click',async()=>{
+    const url=location.origin+location.pathname+'#/lekhanam/moksha', t=document.querySelector('#lv-art h1').textContent.trim()+' · Team Trayee';
+    if(navigator.share){try{await navigator.share({title:t,text:t,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+    let done=false;
+    try{await navigator.clipboard.writeText(url);done=true}catch(e){}
+    if(!done){try{const ta=document.createElement('textarea');ta.value=url;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0';v.appendChild(ta);ta.select();done=document.execCommand('copy');ta.remove()}catch(e){}}
+    say(done?(en()?'Link copied':'सम्पर्कसूत्रं प्रतिलिखितम्'):url);
+  });
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur!=='main'&&!document.querySelector('dialog[open]')) back.click()});
   addEventListener('hashchange',show); show();
 })();
